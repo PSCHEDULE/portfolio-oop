@@ -20,5 +20,5 @@ Basic Latin, Latin-1/Extended characters, digits and common UI punctuation.
 It is not a general-purpose Korean font; newly added text may require a rebuild.
 Characters absent from the original font should use the site's fallback fonts.
 
-Build script: work/build_portfolio_font.py (project maintenance source)
+Build script: tools/build_portfolio_font.py (project maintenance source)
 Build tools: fontTools 4.68.0, Brotli 1.2.1

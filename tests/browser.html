@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>프로젝트 탐색 · 브라우저 협력 검증</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17202e; background: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1440px; margin: auto; padding: 32px 24px 64px; }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+    h2 { margin-top: 0; }
+    p, li { line-height: 1.65; }
+    a { color: #1748a3; }
+    button, input, select { font: inherit; }
+    button, select, input { min-height: 44px; border: 1px solid #657084; border-radius: 6px; padding: 9px 12px; }
+    button { color: #17202e; background: #fff; cursor: pointer; }
+    button:disabled { cursor: wait; }
+    button[aria-pressed="true"], #run-tests { background: #1748a3; color: #fff; border-color: #1748a3; }
+    :focus-visible { outline: 3px solid #a63f00; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .notice { border-left: 4px solid #1748a3; padding: 12px 18px; background: #e9effc; }
+    .panel { margin-top: 28px; background: #fff; padding: 24px; border: 1px solid #c0c8d5; border-radius: 12px; }
+    .toolbar, .explorer-search-row, .explorer-filter-row, .project-filters, .explorer-selects, .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .explorer-query { flex: 1; min-width: 230px; }
+    label { display: grid; gap: 6px; }
+    .explorer-hint, .project-context { color: #485467; }
+    .explorer-filter-row { justify-content: space-between; }
+    .explorer-error, .failed { color: #982422; }
+    .passed { color: #176235; }
+    .explorer-empty { border: 1px dashed #657084; padding: 16px; }
+    .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-top: 20px; }
+    .work-card { border: 1px solid #b5bfce; border-radius: 8px; padding: 18px; overflow-wrap: anywhere; }
+    .work-card h3 { margin: 10px 0; }
+    .tech-list { padding-left: 20px; }
+    .table-scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 1020px; table-layout: fixed; }
+    caption { text-align: left; margin: 0 0 16px; line-height: 1.6; }
+    th, td { border: 1px solid #b5bfce; padding: 12px; text-align: left; vertical-align: top; }
+    thead { background: #edf1f8; }
+    th:first-child { width: 18%; }
+    th:nth-child(2) { width: 22%; }
+    th:nth-child(3), th:nth-child(4) { width: 26%; }
+    th:last-child { width: 8%; }
+    pre { font: .82rem/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+    .case-name { font-weight: 650; }
+    @media (max-width: 600px) { main { padding: 20px 12px 40px; } .panel { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>프로젝트 탐색 브라우저 검증</h1>
+    <p>실제 <code>ProjectCatalog → ExplorerState → ExplorerController → ProjectView</code> 객체와 브라우저 DOM을 함께 사용합니다. 각 사례마다 새 fixture를 만들고, 입력·선택·클릭 이벤트 이후의 화면과 상태를 비교합니다.</p>
+    <p class="notice">이 화면은 과제 검증용입니다. 기본 4개 프로젝트는 실제 공개 데이터이며, 확장·문자열 안전성 사례에 추가하는 자료는 <strong>테스트용 가상 프로젝트</strong>입니다. 실제 경력이나 운영 포트폴리오에 추가되지 않습니다. 자동으로 실행하지 않으며 아래 버튼을 눌러야 결과가 생성됩니다.</p>
+    <div class="toolbar">
+      <button id="run-tests" type="button">검증 실행</button>
+      <p id="test-summary" role="status" aria-live="polite" aria-atomic="true">아직 실행하지 않았습니다.</p>
+    </div>
+    <p>외부 라이브러리와 외부 네트워크 요청을 사용하지 않습니다. 모듈을 읽을 수 있도록 HTTP 로컬 서버에서 열어 주세요. 합성 DOM 이벤트 검증이며, 실제 키보드·모바일 사용성 점검을 대신하지 않습니다.</p>
+    <noscript><p class="failed">JavaScript를 허용해야 검증을 실행할 수 있습니다.</p></noscript>
+
+    <section class="panel" aria-labelledby="results-title">
+      <h2 id="results-title">실행 결과</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="검증 결과 표. 좁은 화면에서는 가로로 스크롤할 수 있습니다.">
+        <table>
+          <caption>입력과 기대값은 사전에 정하고, 실제값은 실행한 객체 및 DOM에서 읽습니다. 통과·실패는 아래 실제값의 비교 결과입니다.</caption>
+          <thead><tr><th scope="col">사례</th><th scope="col">입력 / 동작</th><th scope="col">기대값</th><th scope="col">실제값</th><th scope="col">결과</th></tr></thead>
+          <tbody id="test-results"><tr><td colspan="5">실행 대기</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="fixture-title">
+      <h2 id="fixture-title">실제 탐색 fixture</h2>
+      <p id="fixture-description">검증을 실행하면 마지막 사례의 화면이 남습니다. 이후 수동으로 조건을 조작할 수 있습니다. 이 검증 화면의 카드 링크는 페이지 이동을 막았습니다.</p>
+      <div id="fixture-host"><p>검증 실행을 기다리고 있습니다.</p></div>
+    </section>
+  </main>
+
+  <template id="explorer-fixture">
+    <section class="fixture-explorer" aria-label="테스트용 프로젝트 탐색" aria-describedby="fixture-description">
+      <form class="explorer-controls" aria-label="프로젝트 탐색" hidden>
+        <div class="explorer-search-row">
+          <label class="explorer-query">프로젝트 검색<input name="query" type="search" maxlength="120" autocomplete="off" aria-describedby="fixture-hint"></label>
+          <button type="button" data-reset-projects>조건 초기화</button>
+        </div>
+        <p id="fixture-hint" class="explorer-hint">띄어 쓴 검색어를 모두 포함하고, 분류와 기술 조건도 충족하는 프로젝트를 찾습니다.</p>
+        <div class="explorer-filter-row">
+          <div class="project-filters" role="group" aria-label="프로젝트 분류">
+            <button type="button" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" data-filter="rag" aria-pressed="false">RAG·검색</button>
+            <button type="button" data-filter="matching" aria-pressed="false">AI 매칭</button>
+          </div>
+          <div class="explorer-selects">
+            <label>기술<select name="tag"><option value="all">모든 기술</option></select></label>
+            <label>정렬<select name="sort"><option value="featured">기본 순서</option></select></label>
+          </div>
+        </div>
+      </form>
+      <p class="explorer-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+      <p class="explorer-error" role="alert" hidden></p>
+      <div class="explorer-empty" hidden>
+        <h3>조건에 맞는 프로젝트가 없습니다.</h3>
+        <p>검색어를 바꾸거나 조건을 초기화해 보세요.</p>
+        <button type="button" data-reset-projects>모든 프로젝트 보기</button>
+      </div>
+      <div class="work-grid"></div>
+    </section>
+  </template>
+  <script type="module" src="./browser.js"></script>
+</body>
+</html>

@@ -117,35 +117,6 @@
     }
   }
 
-  var toolbar = document.querySelector('.project-toolbar');
-  if (toolbar) {
-    var filterButtons = toolbar.querySelectorAll('[data-filter]');
-    var cards = document.querySelectorAll('.work-card');
-    var filterStatus = toolbar.querySelector('.filter-status');
-    var filterLabels = { all: '전체', rag: 'RAG·검색', matching: 'AI 매칭' };
-    function filterProjects(filter) {
-      if (!Object.prototype.hasOwnProperty.call(filterLabels, filter)) return;
-      var count = 0;
-      cards.forEach(function (card) {
-        var visible = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !visible;
-        if (visible) count += 1;
-      });
-      filterButtons.forEach(function (button) {
-        button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-      });
-      if (filterStatus) filterStatus.textContent = filterLabels[filter] + ' 프로젝트 ' + count + '개를 표시합니다.';
-      requestScrollUpdate();
-    }
-    if (filterButtons.length && cards.length) {
-      filterButtons.forEach(function (button) {
-        button.addEventListener('click', function () { filterProjects(button.dataset.filter); });
-      });
-      toolbar.hidden = false;
-      filterProjects('all');
-    }
-  }
-
   document.querySelectorAll('.copy-email').forEach(function (button) {
     var label = button.querySelector('span');
     var originalLabel = label ? label.textContent : '';
