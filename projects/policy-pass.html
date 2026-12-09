@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="청년정책 RAG 백엔드의 클래스 책임, 객체 주입과 위임, 서비스 테스트 구성을 소개합니다.">
+  <title>Policy Pass | 권성재 포트폴리오</title>
+  <link rel="preload" href="../assets/fonts/portfolio-sans.woff2" as="font" type="font/woff2" crossorigin><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css">
+  <script src="../search.js" defer></script>
+  <script src="../interactions.js" defer></script>
+</head>
+<body class="detail-page" data-project="policy-pass" data-site-root="../" id="top" tabindex="-1">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="wordmark" href="../index.html#top" aria-label="권성재 포트폴리오 홈"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>권성재<span class="brand-sub">포트폴리오</span></span></a>
+    <nav class="main-nav" id="main-menu" aria-label="메인 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#interests">관심 분야</a><a href="../index.html#background">학력·기술</a><a href="../index.html#contact">연락처</a></nav>
+    <div class="header-actions"><button class="search-toggle" type="button" aria-label="사이트 검색" aria-haspopup="dialog" aria-controls="site-search" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="search-label">검색</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="theme-toggle icon-button" type="button" aria-pressed="false" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5 8.5 8.5 0 1 0 20.5 13.2Z"/></svg><span class="sr-only">다크 모드</span></button><button class="menu-toggle icon-button" aria-expanded="false" aria-controls="main-menu" aria-label="메뉴 열기" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    </div><div class="reading-progress" aria-hidden="true"></div></header>
+  <main id="main" class="case-page case-shell" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title" data-reveal>
+      <p class="breadcrumbs"><a href="../index.html#projects">프로젝트</a> / <span lang="en" aria-current="page">Policy Pass</span></p>
+      <p class="case-kicker">검색과 생성을 분리한 백엔드</p>
+      <h1 class="case-title" id="case-title"><span lang="en">Policy Pass</span></h1>
+      <p class="case-lead">청년정책 문서 검색과 답변 생성을 연결하는 FastAPI 백엔드입니다.</p>
+    </section>
+    <dl class="case-meta" aria-label="프로젝트 요약">
+      <div><dt>담당</dt><dd>캡스톤 팀 · 백엔드·검색 구조·AWS 환경</dd></div>
+      <div><dt>주요 기술</dt><dd lang="en">Python · FastAPI · FAISS · OpenAI</dd></div>
+      <div><dt>검증 범위</dt><dd>RAGService 단일 파일 · 테스트 7개 통과</dd></div>
+    </dl>
+    <div class="case-links" aria-label="프로필과 연락처">
+      <a href="https://github.com/PSCHEDULE" lang="en">GitHub · PSCHEDULE</a>
+      <a href="mailto:kw8590@naver.com">kw8590@naver.com</a>
+      <a class="resume-link" href="../assets/kwon-sungjae-resume.pdf" download>이력서 다운로드 (PDF)</a>
+    </div>
+  <div class="case-layout"><nav class="case-nav" aria-labelledby="toc-title"><h2 id="toc-title">이 페이지의 구성</h2><a href="#contribution">문제와 역할</a><a href="#structure">설계와 구현</a><a href="#verification">구현 결과와 검증</a><a href="#sources">코드와 데모</a></nav><div class="case-body"><section class="case-section" id="contribution" aria-labelledby="contribution-title" tabindex="-1" data-reveal>
+        <h2 id="contribution-title">문제와 역할</h2>
+        <p>청년정책 문서에서 질문과 관련 있는 내용을 검색하고, 필요한 맥락을 답변 생성기에 전달하는 API가 필요했습니다.</p>
+        <p>팀 프로젝트에서 FastAPI 백엔드를 개발하고, FAISS 기반 검색 구조와 AWS 배포 환경을 구성했습니다. 아래 클래스와 테스트 설명은 팀 리포지토리에서 확인할 수 있는 현재 설계에 대한 설명입니다.</p>
+        <ul class="tech-list" aria-label="사용 기술"><li lang="en">Python</li><li lang="en">FastAPI</li><li lang="en">LangChain</li><li lang="en">FAISS</li><li lang="en">OpenAI Embedding</li><li lang="en">AWS</li><li lang="en">Docker</li></ul>
+      </section>
+      <section class="case-section" id="structure" aria-labelledby="structure-title" tabindex="-1" data-reveal>
+        <h2 id="structure-title">설계와 구현</h2>
+        <p><code lang="en">RAGService</code>는 생성자로 받은 검색기와 생성기 객체를 보관합니다. 서비스는 전체 질의응답 흐름을 조정하고, 검색과 모델 호출은 각각의 객체에 위임합니다.</p>
+        <figure class="class-diagram uml-figure" aria-labelledby="class-caption"><a href="../assets/policy-pass-classes.svg" aria-label="Policy Pass UML 클래스 다이어그램 원본 열기"><picture><source media="(max-width: 540px)" srcset="../assets/policy-pass-classes-mobile.svg"><img src="../assets/policy-pass-classes.svg" alt="RAGService가 VectorSearchRetriever와 OpenAIGenerator를 참조하고 메서드를 호출하는 관계. 검색기는 SearchResult 목록을 반환합니다." width="700" height="700"></picture></a><figcaption id="class-caption">주요 클래스의 책임과 참조·호출 관계입니다. <a href="../assets/policy-pass-classes.mmd" download>Mermaid 소스 다운로드</a></figcaption></figure>
+        <dl class="class-detail-list">
+          <div><dt><code lang="en">RAGService</code> · 흐름 조정</dt><dd><p><code lang="en">search()</code> 결과에서 빈 본문을 제외하고, 컨텍스트 길이를 제한하며 출처를 구성한 뒤 <code lang="en">generate()</code>를 호출합니다. 사용할 컨텍스트가 없으면 LLM 호출 없이 대체 응답을 반환합니다.</p><a class="source-link" href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/src/services/rag_service.py#L20-L115">RAGService 구현 <span lang="en">(GitHub)</span></a></dd></div>
+          <div><dt><code lang="en">VectorSearchRetriever</code> · 검색 책임</dt><dd><p>주입된 FAISS 인덱스, 메타데이터, <code lang="en">OpenAIEmbedder</code>를 사용합니다. 질문 임베딩과 벡터 검색을 처리하고, 검색 결과를 구조화해 반환합니다.</p><a class="source-link" href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/src/retrieval/retriever.py#L27-L117">VectorSearchRetriever 구현 <span lang="en">(GitHub)</span></a></dd></div>
+          <div><dt><code lang="en">OpenAIGenerator</code> · 생성 책임</dt><dd><p>ChatOpenAI 기반 체인으로 답변을 생성합니다. 모델 호출 과정에서 발생한 예외는 <code lang="en">GenerationError</code>로 다룹니다.</p><a class="source-link" href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/src/generation/generator.py#L39-L118">OpenAIGenerator 구현 <span lang="en">(GitHub)</span></a></dd></div>
+          <div><dt><code lang="en">SearchResult</code> · 결과 데이터</dt><dd><p><code lang="en">dataclass(slots=True)</code>로 정의된 검색 결과 객체입니다. 검색기의 결과를 서비스가 사용할 수 있는 데이터로 전달합니다.</p><a class="source-link" href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/src/retrieval/__init__.py#L13">SearchResult 정의 <span lang="en">(GitHub)</span></a></dd></div>
+        </dl>
+        <h3>이 구조에서 설명할 수 있는 설계 선택</h3>
+        <p>서비스의 흐름 조정, 검색, 모델 호출의 책임이 분리되어 있습니다. 생성자로 객체를 받기 때문에 테스트에서는 실제 검색기와 생성기를 대역 객체로 교체할 수 있습니다. 생성자의 타입 힌트는 구체 클래스를 가리키며, 테스트 대역은 같은 메서드를 제공해 서비스와 협력합니다. 객체 주입과 위임이 흐름 조정 로직을 독립적으로 검사할 수 있게 합니다.</p><details class="design-comparison"><summary>설계 대안 비교 — 설명용 예시</summary><p>아래 코드는 실제 변경 이력이 아닌, 상속과 객체 주입의 차이를 설명하는 축약 예시입니다. 실제 프로젝트는 검색기·생성기를 생성자로 받아 위임합니다.</p><div class="code-comparison"><div><h4>상속으로 검색 기능 결합</h4><pre><code lang="en">class SearchService(Retriever):
+    def answer(self, question):
+        documents = self.search(question)
+        return create_answer(documents)</code></pre></div><div><h4>객체를 받아 검색 위임</h4><pre><code lang="en">class SearchService:
+    def __init__(self, retriever):
+        self.retriever = retriever
+
+    def answer(self, question):
+        documents = self.retriever.search(question)
+        return create_answer(documents)</code></pre></div></div><p>후자는 검색기를 바꾸거나 테스트 대역을 전달할 수 있습니다. 이 비교만으로 실제 코드에 추상 인터페이스나 특정 디자인 패턴이 적용되었다고 단정하지 않습니다.</p></details>
+      </section>
+      <section class="case-section" id="verification" aria-labelledby="verification-title" tabindex="-1" data-reveal>
+        <h2 id="verification-title">구현 결과와 검증</h2><p><time datetime="2026-11-25">2026. 11. 25.</time>에 원본 리포지토리의 <code lang="en">tests/test_rag_service.py</code>를 실행해 <strong>7개 테스트 통과</strong>를 확인했습니다. 아래 커버리지는 <code lang="en">src/services/rag_service.py</code> 한 파일만 측정한 결과입니다.</p><div class="table-scroll" tabindex="0" role="region" aria-label="RAG 서비스 단위 테스트 커버리지"><table><caption>RAG 서비스 파일의 커버리지</caption><thead><tr><th scope="col">측정 항목</th><th scope="col">실행 범위</th><th scope="col">커버리지</th></tr></thead><tbody><tr><th scope="row">라인·실행 가능 구문</th><td>45 / 46</td><td>97.83%</td></tr><tr><th scope="row">분기</th><td>11 / 12</td><td>91.67%</td></tr></tbody></table></div>
+        <p><code lang="en">tests/test_rag_service.py</code>에는 <code lang="en">FakeRetriever</code>와 <code lang="en">FakeGenerator</code>를 사용하는 서비스 테스트가 있습니다. 외부 API를 호출하지 않고, 서비스가 검색 결과를 처리하고 생성기에 위임하는 방식을 검사하도록 작성되어 있습니다.</p>
+        <ul class="verification-list"><li><strong>정상 응답과 인자 전달</strong>검색 결과를 바탕으로 응답을 구성하고, <code lang="en">top_k</code>를 검색기에 전달하는지 검사합니다.</li><li><strong>컨텍스트 구성</strong>컨텍스트 길이 제한과 빈 본문 제외 동작을 검사합니다.</li><li><strong>검색 결과가 없는 경우</strong>생성기를 호출하지 않고 대체 응답을 반환하는지 검사합니다.</li><li><strong>예외 처리</strong>오류가 서비스 호출 경로에 전달되는지 검사합니다.</li></ul>
+        <div class="evidence-note"><p>측정 범위는 RAG 서비스의 단위 테스트이며 전체 프로젝트 또는 종단 간 테스트의 커버리지가 아닙니다. 컨텍스트 예산이 이미 채워진 뒤 반복을 중단하는 75–76행 경로는 실행되지 않았습니다.</p><p>원본 커밋 <code class="commit-code" lang="en">d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6</code>의 테스트를 사용했습니다. <a href="../assets/policy-pass-coverage.json" download>범위와 실행 결과 JSON 다운로드</a></p></div>
+        <a class="source-link" href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/tests/test_rag_service.py#L18-L173">서비스 테스트와 대역 객체 <span lang="en">(GitHub)</span></a>
+      </section>
+      <section class="case-section" id="sources" aria-labelledby="sources-title" tabindex="-1" data-reveal>
+        <h2 id="sources-title">코드와 데모</h2><p class="link-status">데모 링크 미등록</p>
+        <p>클래스 관계와 테스트 구성은 아래 커밋을 기준으로 설명합니다. 링크는 해당 버전의 원본 코드를 가리킵니다.</p><p class="commit-ref" lang="en"><code class="commit-code">d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6</code></p>
+        <ul class="source-list"><li><a href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/src/services/rag_service.py#L20-L115">서비스와 객체 주입 <span lang="en">(GitHub)</span></a></li><li><a href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/src/retrieval/retriever.py#L27-L117">검색기 <span lang="en">(GitHub)</span></a></li><li><a href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/src/generation/generator.py#L39-L118">생성기 <span lang="en">(GitHub)</span></a></li><li><a href="https://github.com/RAG-QnA-Eval-Lab/policy-pass-be/blob/d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6/tests/test_rag_service.py#L18-L173">서비스 테스트 <span lang="en">(GitHub)</span></a></li></ul>
+      </section>
+      <div class="case-end"><a href="../index.html#projects">전체 프로젝트</a><a href="multilingual-rag.html">다른 설계 사례 · Multilingual RAG</a></div>    </div></div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-name" href="../index.html">권성재 <span lang="en">KWON SUNGJAE</span></a><p>생각을 구조로, 구조를 동작하는 시스템으로.</p><div><a href="https://github.com/PSCHEDULE">GitHub</a><a href="../assets/kwon-sungjae-resume.pdf" download>이력서 PDF</a><a href="#top">맨 위로</a></div><small>최근 업데이트 <time datetime="2026-11-25">2026. 11. 25.</time></small></div></footer>
+</body>
+</html>

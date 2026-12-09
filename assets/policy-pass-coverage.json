@@ -1,0 +1,106 @@
+{
+  "title_ko": "Policy Pass RAGService 단일 파일 테스트·커버리지 실측",
+  "repository": "RAG-QnA-Eval-Lab/policy-pass-be",
+  "commit": "d736b1225d1a4b6f23f0e329eb29b460a8fb4ff6",
+  "execution_date_kst": "2026-11-25",
+  "measurement_scope": "src/services/rag_service.py",
+  "test_scope": "tests/test_rag_service.py",
+  "tests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "line_coverage": {
+    "covered": 45,
+    "total_executable_statements": 46,
+    "percent": 97.82608695652173
+  },
+  "branch_coverage": {
+    "covered": 11,
+    "total": 12,
+    "percent": 91.66666666666667
+  },
+  "combined_coverage_percent": 96.55172413793103,
+  "missing_lines": [
+    76
+  ],
+  "missing_branches": [
+    [
+      75,
+      76
+    ]
+  ],
+  "missing_case_ko": "컨텍스트 예산이 이미 찬 상태에서 반복문을 끝내는 75→76 분기는 이번 테스트에서 실행되지 않았습니다.",
+  "test_cases": [
+    {
+      "name": "test_ask_happy_path",
+      "checks_ko": "정상 응답, 출처 순서·메타데이터와 기본 top_k 전달",
+      "status": "passed",
+      "seconds": 0.022
+    },
+    {
+      "name": "test_ask_with_explicit_top_k",
+      "checks_ko": "명시한 top_k를 검색기에 전달",
+      "status": "passed",
+      "seconds": 0.01
+    },
+    {
+      "name": "test_ask_context_trimming",
+      "checks_ko": "컨텍스트 길이 제한과 출처·본문 수 일치",
+      "status": "passed",
+      "seconds": 0.009
+    },
+    {
+      "name": "test_ask_empty_results_short_circuit",
+      "checks_ko": "빈 검색 결과에서 생성 호출 생략과 대체 응답",
+      "status": "passed",
+      "seconds": 0.01
+    },
+    {
+      "name": "test_ask_skips_empty_content_results",
+      "checks_ko": "빈 문자열·공백 본문 제외",
+      "status": "passed",
+      "seconds": 0.01
+    },
+    {
+      "name": "test_ask_propagates_search_error",
+      "checks_ko": "검색 오류를 호출자에게 전달",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "name": "test_ask_uses_generator_model_on_short_circuit",
+      "checks_ko": "대체 응답에도 생성기의 모델 정보 유지",
+      "status": "passed",
+      "seconds": 0.009
+    }
+  ],
+  "original_source_unchanged": true,
+  "verified_source_file_count": 16,
+  "external_network_attempts": 0,
+  "pytest_core_arguments": [
+    "-p",
+    "pytest_cov",
+    "tests/test_rag_service.py",
+    "-q",
+    "--cov=src.services.rag_service",
+    "--cov-branch",
+    "--cov-report=json",
+    "--cov-report=term-missing"
+  ],
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "coverage": "7.17.5",
+    "pydantic-settings": "2.16.3",
+    "langchain-openai": "1.8.5",
+    "faiss-cpu": "1.16.0"
+  },
+  "python_version": "3.12.14",
+  "limitations_ko": [
+    "전체 리포지토리 커버리지가 아니라 src/services/rag_service.py 한 파일의 측정치입니다.",
+    "원본 FakeRetriever·FakeGenerator 테스트를 실행했습니다. 실제 모델 API, FAISS 검색, HTTP 엔드포인트, AWS 배포는 검증하지 않았습니다.",
+    "커버리지는 실행된 경로의 비율이며 전체 동작의 정확성을 보증하지 않습니다."
+  ]
+}

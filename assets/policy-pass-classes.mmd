@@ -1,0 +1,23 @@
+classDiagram
+  direction TB
+  class RAGService {
+    +VectorSearchRetriever retriever
+    +OpenAIGenerator generator
+    +ask(question, top_k) dict
+  }
+  class VectorSearchRetriever {
+    +search(query, top_k) list~SearchResult~
+  }
+  class OpenAIGenerator {
+    +generate(question, contexts) tuple
+  }
+  class SearchResult {
+    <<dataclass>>
+    +str title
+    +str content
+    +source
+    +float distance
+  }
+  RAGService --> VectorSearchRetriever : search()
+  RAGService --> OpenAIGenerator : generate()
+  VectorSearchRetriever ..> SearchResult : returns

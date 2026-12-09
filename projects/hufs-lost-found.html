@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="임베딩 유사도로 분실물과 습득물을 연결하는 학부 팀 프로젝트입니다.">
+  <title>HUFS Lost & Found | 권성재 포트폴리오</title>
+  <link rel="preload" href="../assets/fonts/portfolio-sans.woff2" as="font" type="font/woff2" crossorigin><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css">
+  <script src="../search.js" defer></script>
+  <script src="../interactions.js" defer></script>
+</head>
+<body class="detail-page" data-project="hufs-lost-found" data-site-root="../" id="top" tabindex="-1">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="wordmark" href="../index.html#top" aria-label="권성재 포트폴리오 홈"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>권성재<span class="brand-sub">포트폴리오</span></span></a>
+    <nav class="main-nav" id="main-menu" aria-label="메인 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#interests">관심 분야</a><a href="../index.html#background">학력·기술</a><a href="../index.html#contact">연락처</a></nav>
+    <div class="header-actions"><button class="search-toggle" type="button" aria-label="사이트 검색" aria-haspopup="dialog" aria-controls="site-search" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="search-label">검색</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="theme-toggle icon-button" type="button" aria-pressed="false" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5 8.5 8.5 0 1 0 20.5 13.2Z"/></svg><span class="sr-only">다크 모드</span></button><button class="menu-toggle icon-button" aria-expanded="false" aria-controls="main-menu" aria-label="메뉴 열기" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    </div><div class="reading-progress" aria-hidden="true"></div></header>
+  <main id="main" class="case-page case-shell" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title" data-reveal>
+      <p class="breadcrumbs"><a href="../index.html#projects">프로젝트</a> / <span lang="en" aria-current="page">HUFS Lost &amp; Found</span></p>
+      <p class="case-kicker">분실물과 습득물을 연결하는 AI 매칭</p>
+      <h1 class="case-title" id="case-title" lang="en">HUFS Lost &amp; Found</h1>
+      <p class="case-lead">임베딩 유사도로 분실물과 습득물을 연결하는 학부 팀 프로젝트입니다.</p>
+    </section>
+    <dl class="case-meta" aria-label="프로젝트 요약">
+      <div><dt>담당</dt><dd>학부 팀 · AI 매칭 기능 개발</dd></div>
+      <div><dt>주요 기술</dt><dd lang="en">OpenAI Embedding · Pinecone · Firebase / GCP · AWS</dd></div>
+      <div><dt>검증 범위</dt><dd>공개 코드·측정 자료 미등록</dd></div>
+    </dl>
+    <div class="case-links" aria-label="프로필과 연락처">
+      <a href="https://github.com/PSCHEDULE" lang="en">GitHub · PSCHEDULE</a>
+      <a href="mailto:kw8590@naver.com">kw8590@naver.com</a>
+      <a class="resume-link" href="../assets/kwon-sungjae-resume.pdf" download>이력서 다운로드 (PDF)</a>
+    </div>
+  <div class="case-layout"><nav class="case-nav" aria-labelledby="toc-title"><h2 id="toc-title">이 페이지의 구성</h2><a href="#contribution">문제와 역할</a><a href="#structure">설계와 구현</a><a href="#verification">구현 결과와 검증</a><a href="#sources">코드와 데모</a></nav><div class="case-body">
+<section class="case-section" id="contribution" aria-labelledby="contribution-title" tabindex="-1" data-reveal><h2 id="contribution-title">문제와 역할</h2><p>분실물 정보와 습득물 정보 사이에서 관련 있는 물품을 찾아 연결해야 했습니다. 팀 프로젝트에서 AI 매칭 부분을 담당하고, 임베딩 유사도 기반의 매칭 기능을 개발했습니다.</p><ul class="tech-list" aria-label="사용 기술"><li lang="en">OpenAI Embedding</li><li lang="en">Pinecone</li><li lang="en">Firebase / GCP</li><li lang="en">AWS</li></ul></section>
+<section class="case-section" id="structure" aria-labelledby="structure-title" tabindex="-1" data-reveal><h2 id="structure-title">설계와 구현</h2><p>분실물·습득물 정보를 임베딩으로 표현하고, 표현 사이의 유사도를 활용해 관련 있는 항목을 찾는 기능입니다.</p><figure class="class-diagram" aria-labelledby="lost-flow-caption"><div class="project-flow"><span>분실물·습득물 정보</span><span>임베딩 표현</span><span>유사도 기반 매칭</span></div><figcaption id="lost-flow-caption">담당 기능의 개념 흐름입니다. 공개된 소스 코드가 등록되어 있지 않아 특정 클래스명이나 클래스 관계를 제시하지 않았습니다.</figcaption></figure><p>주요 활용 기술은 <span lang="en">OpenAI Embedding</span>, <span lang="en">Pinecone</span>, <span lang="en">Firebase / GCP</span>, <span lang="en">AWS</span>입니다.</p></section>
+<section class="case-section" id="verification" aria-labelledby="verification-title" tabindex="-1" data-reveal><h2 id="verification-title">구현 결과와 검증</h2><p>임베딩 유사도 기반의 분실물·습득물 매칭 기능을 구현했습니다. 현재 이 페이지에는 매칭 정확도, 운영 성과 또는 단위 테스트 커버리지에 대한 측정 자료를 등록하지 않았습니다.</p><p>개인 기여 범위는 AI 매칭 기능이며, 팀 전체의 개발 성과와 구분합니다.</p></section>
+<section class="case-section" id="sources" aria-labelledby="sources-title" tabindex="-1" data-reveal><h2 id="sources-title">코드와 데모</h2><ul class="availability-list"><li>코드 링크 미등록</li><li>데모 링크 미등록</li></ul><p>등록된 소스 코드와 실행 화면이 없어 프로젝트 목적, 담당 역할, 사용 기술을 중심으로 소개합니다.</p></section><div class="case-end"><a href="../index.html#projects">전체 프로젝트</a><a href="#top">페이지 맨 위로</a></div></div></div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-name" href="../index.html">권성재 <span lang="en">KWON SUNGJAE</span></a><p>생각을 구조로, 구조를 동작하는 시스템으로.</p><div><a href="https://github.com/PSCHEDULE">GitHub</a><a href="../assets/kwon-sungjae-resume.pdf" download>이력서 PDF</a><a href="#top">맨 위로</a></div><small>최근 업데이트 <time datetime="2026-11-25">2026. 11. 25.</time></small></div></footer>
+</body>
+</html>

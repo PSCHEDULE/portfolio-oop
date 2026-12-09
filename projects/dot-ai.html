@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="문서를 검색 가능한 형태로 만들고, 출처가 있는 답변을 제공하는 개인 프로젝트입니다.">
+  <title>Dot AI | 권성재 포트폴리오</title>
+  <link rel="preload" href="../assets/fonts/portfolio-sans.woff2" as="font" type="font/woff2" crossorigin><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css">
+  <script src="../search.js" defer></script>
+  <script src="../interactions.js" defer></script>
+</head>
+<body class="detail-page" data-project="dot-ai" data-site-root="../" id="top" tabindex="-1">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="wordmark" href="../index.html#top" aria-label="권성재 포트폴리오 홈"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>권성재<span class="brand-sub">포트폴리오</span></span></a>
+    <nav class="main-nav" id="main-menu" aria-label="메인 메뉴"><a href="../index.html#projects">프로젝트</a><a href="../index.html#interests">관심 분야</a><a href="../index.html#background">학력·기술</a><a href="../index.html#contact">연락처</a></nav>
+    <div class="header-actions"><button class="search-toggle" type="button" aria-label="사이트 검색" aria-haspopup="dialog" aria-controls="site-search" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="search-label">검색</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="theme-toggle icon-button" type="button" aria-pressed="false" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5 8.5 8.5 0 1 0 20.5 13.2Z"/></svg><span class="sr-only">다크 모드</span></button><button class="menu-toggle icon-button" aria-expanded="false" aria-controls="main-menu" aria-label="메뉴 열기" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    </div><div class="reading-progress" aria-hidden="true"></div></header>
+  <main id="main" class="case-page case-shell" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title" data-reveal>
+      <p class="breadcrumbs"><a href="../index.html#projects">프로젝트</a> / <span lang="en" aria-current="page">Dot AI</span></p>
+      <p class="case-kicker">개인 문서에서 답의 근거를 찾는 과정</p>
+      <h1 class="case-title" id="case-title" lang="en">Dot AI</h1>
+      <p class="case-lead">문서를 검색 가능한 형태로 만들고, 출처가 있는 답변을 제공하는 개인 프로젝트입니다.</p>
+    </section>
+    <dl class="case-meta" aria-label="프로젝트 요약">
+      <div><dt>담당</dt><dd>개인 프로젝트 · 업로드·검색·응답 구현</dd></div>
+      <div><dt>주요 기술</dt><dd lang="en">Python · Streamlit · LangChain · Chroma</dd></div>
+      <div><dt>검증 범위</dt><dd>공개 코드의 구조와 구현 기능</dd></div>
+    </dl>
+    <div class="case-links" aria-label="프로필과 연락처">
+      <a href="https://github.com/PSCHEDULE" lang="en">GitHub · PSCHEDULE</a>
+      <a href="mailto:kw8590@naver.com">kw8590@naver.com</a>
+      <a class="resume-link" href="../assets/kwon-sungjae-resume.pdf" download>이력서 다운로드 (PDF)</a>
+    </div>
+  <div class="case-layout"><nav class="case-nav" aria-labelledby="toc-title"><h2 id="toc-title">이 페이지의 구성</h2><a href="#contribution">문제와 역할</a><a href="#structure">설계와 구현</a><a href="#verification">구현 결과와 검증</a><a href="#sources">코드와 데모</a></nav><div class="case-body">
+<section class="case-section" id="contribution" aria-labelledby="contribution-title" tabindex="-1" data-reveal><h2 id="contribution-title">문제와 역할</h2><p>PDF·TXT·MD 문서에서 필요한 내용을 찾고 답변의 근거를 확인할 수 있도록, 문서 업로드부터 검색과 응답까지 이어지는 흐름을 구현했습니다.</p><p>개인 프로젝트로 청킹, 임베딩, 벡터 DB 저장, 검색, 답변 생성을 직접 연결했습니다. <span lang="en">Streamlit</span> 인터페이스에서 문서를 추가하고 질문할 수 있습니다.</p><ul class="tech-list" aria-label="사용 기술"><li lang="en">Python</li><li lang="en">Streamlit</li><li lang="en">LangChain</li><li lang="en">Chroma</li><li lang="en">GPT-4o mini</li><li lang="en">text-embedding-3-small</li></ul></section>
+<section class="case-section" id="structure" aria-labelledby="structure-title" tabindex="-1" data-reveal><h2 id="structure-title">설계와 구현</h2><p><code lang="en">rag.py</code>는 함수 기반 RAG 모듈이며, <code lang="en">test.py</code>의 사용자 인터페이스와 분리되어 있습니다. 파일 입력에 필요한 구조와 색인 결과 데이터는 별도 타입으로 표현합니다.</p><figure class="class-diagram" aria-labelledby="dot-flow-caption"><div class="class-box class-core"><h3 lang="en">test.py · Streamlit UI</h3><p>파일 업로드 · 질문 입력 · 응답과 출처 표시</p></div><p class="class-relation">RAG 모듈의 함수 호출</p><div class="class-box"><h3 lang="en">rag.py</h3><p>문서 처리 · 청킹 · 임베딩 · 색인 · 검색 · 생성</p></div><p class="class-relation">입력 구조와 결과 데이터 표현</p><div class="class-grid"><div class="class-box"><h3 lang="en">UploadedFile</h3><p><code lang="en">Protocol</code> · <code lang="en">name</code>과 <code lang="en">getvalue()</code>를 요구하는 파일 입력 구조</p></div><div class="class-box"><h3 lang="en">IndexStats</h3><p><code lang="en">dataclass</code>로 표현한 색인 결과</p></div></div><figcaption id="dot-flow-caption">실제 모듈과 타입의 책임을 요약한 도식입니다. 함수 기반 처리 흐름을 클래스 상속 구조로 바꾸어 표현하지 않았습니다.</figcaption></figure><dl class="class-detail-list"><div><dt>입력 파일의 구조 명시</dt><dd><code lang="en">UploadedFile</code> 프로토콜은 파일 이름과 바이트 데이터를 읽는 메서드를 요구합니다. UI에서 전달하는 업로드 파일을 RAG 모듈이 다루는 접점입니다.</dd></div><div><dt>색인 결과 데이터 분리</dt><dd><code lang="en">IndexStats</code>는 색인 결과를 담는 데이터 클래스입니다. 문서 처리 동작과 결과 데이터의 표현을 구분합니다.</dd></div><div><dt>질문별 독립 검색</dt><dd>화면에는 세션 내 대화 기록을 유지하지만, 각 질문의 검색과 응답은 독립적으로 처리합니다.</dd></div></dl></section>
+<section class="case-section" id="verification" aria-labelledby="verification-title" tabindex="-1" data-reveal><h2 id="verification-title">구현 결과와 검증</h2><ul class="verification-list"><li><strong>문서 기반 응답</strong>PDF·TXT·MD 업로드와 벡터 검색, 답변 생성을 연결했습니다.</li><li><strong>근거 확인</strong>출처 파일명과 PDF 페이지를 표시하며 중복 임베딩을 방지합니다.</li><li><strong>확인 범위</strong>아래 커밋의 코드 구조와 기능을 기준으로 설명합니다. 별도의 성능 수치나 단위 테스트 커버리지 측정치는 제시하지 않았습니다.</li></ul></section>
+<section class="case-section" id="sources" aria-labelledby="sources-title" tabindex="-1" data-reveal><h2 id="sources-title">코드와 데모</h2><p class="link-status">데모 링크 미등록</p><p>소스 코드 링크는 아래 커밋에 고정되어 있습니다.</p><p class="commit-ref" lang="en"><code class="commit-code">817ebcdad42a53d4cd8599b8cb715421fc88e705</code></p><ul class="source-list"><li><a href="https://github.com/PSCHEDULE/rag-evaluation-pipeline" aria-label="Dot AI GitHub 리포지토리"><span lang="en">Dot AI</span> GitHub 리포지토리</a></li><li><a href="https://github.com/PSCHEDULE/rag-evaluation-pipeline/blob/817ebcdad42a53d4cd8599b8cb715421fc88e705/rag.py">RAG 모듈과 입력·결과 타입 <span lang="en">(GitHub)</span></a></li><li><a href="https://github.com/PSCHEDULE/rag-evaluation-pipeline/blob/817ebcdad42a53d4cd8599b8cb715421fc88e705/test.py">Streamlit 사용자 인터페이스 <span lang="en">(GitHub)</span></a></li></ul></section><div class="case-end"><a href="../index.html#projects">전체 프로젝트</a><a href="#top">페이지 맨 위로</a></div></div></div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-name" href="../index.html">권성재 <span lang="en">KWON SUNGJAE</span></a><p>생각을 구조로, 구조를 동작하는 시스템으로.</p><div><a href="https://github.com/PSCHEDULE">GitHub</a><a href="../assets/kwon-sungjae-resume.pdf" download>이력서 PDF</a><a href="#top">맨 위로</a></div><small>최근 업데이트 <time datetime="2026-11-25">2026. 11. 25.</time></small></div></footer>
+</body>
+</html>

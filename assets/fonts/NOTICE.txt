@@ -1,0 +1,24 @@
+Portfolio Sans — site-content variable font subset
+
+Source: Pretendard v1.3.9 by Kil Hyung-jin
+Project: https://github.com/orioncactus/pretendard
+Original font: https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2
+Original license: https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/LICENSE
+Original font SHA-256: 9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4
+
+This is a modified version renamed Portfolio Sans because Pretendard is a
+Reserved Font Name. It is distributed under the SIL Open Font License 1.1.
+See OFL.txt for the unmodified original copyright notice and full license.
+The original font's copyright, trademark, designer and license metadata is
+retained. The original authors do not endorse this derivative.
+
+Modifications: content-based Unicode subsetting, primary and PostScript font
+name changes, and WOFF2 recompression using fontTools. The original variable
+weight axis (45–930, default 400) and named weight instances are preserved.
+This subset includes the current site's UTF-8 text, decoded text escapes,
+Basic Latin, Latin-1/Extended characters, digits and common UI punctuation.
+It is not a general-purpose Korean font; newly added text may require a rebuild.
+Characters absent from the original font should use the site's fallback fonts.
+
+Build script: work/build_portfolio_font.py (project maintenance source)
+Build tools: fontTools 4.68.0, Brotli 1.2.1
