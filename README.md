@@ -2,12 +2,13 @@
 
 1차 포트폴리오의 프로젝트 탐색을 **데이터·조건·화면 객체의 협력**으로 개선하는 2차 과제입니다. JavaScript가 실제 카드 생성과 검색·분류·태그·정렬에 사용됩니다.
 
-로컬 구현·검증 완료: Node 자동 검사 17개와 브라우저 협력 검사 10개가 통과했습니다. GitHub 공개 저장소·Pages 게시 확인은 재로그인 후 진행합니다.
+공개 저장소와 GitHub Pages 게시 완료. Node 자동 검사 17개, 공개 페이지에서 브라우저 협력 검사 10개가 통과했습니다.
 
-- 저장소 예정: [PSCHEDULE/portfolio-oop](https://github.com/PSCHEDULE/portfolio-oop)
-- 실행 페이지 예정: [프로젝트 탐색](https://pschedule.github.io/portfolio-oop/#projects)
+- 제출 저장소 (Public): [PSCHEDULE/portfolio-oop](https://github.com/PSCHEDULE/portfolio-oop)
+- 실행 페이지: [프로젝트 탐색](https://pschedule.github.io/portfolio-oop/#projects)
 - 변경 전: [`assignment-1-baseline`](https://github.com/PSCHEDULE/portfolio-oop/tree/assignment-1-baseline), 커밋 `ac36230e0660d3cf93bb471549b1f0e12b71f172`
-- 실제 확인 결과: [tests/results.md](tests/results.md)
+- 실제 확인 결과: [tests/results.md](tests/results.md) · [브라우저에서 검증 실행](https://pschedule.github.io/portfolio-oop/tests/browser.html)
+- 전후 비교: [기준 태그 → 현재 main](https://github.com/PSCHEDULE/portfolio-oop/compare/assignment-1-baseline...main)
 
 ## 실행과 개선 범위
 
@@ -36,4 +37,4 @@ npm start
 
 [설계 결정·거부/복원 사례·대안과 한계](docs/design.md) · [참고자료별 채택·미채택](docs/references.md)
 
-Google Form은 사용자가 직접 제출합니다. 자동 제출은 수행하지 않습니다.
+제출 양식의 **Github repository 주소 (public)** 칸에는 `https://github.com/PSCHEDULE/portfolio-oop`를 입력합니다. Google Form은 사용자가 직접 제출합니다.

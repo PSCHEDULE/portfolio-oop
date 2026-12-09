@@ -51,4 +51,6 @@ HTML 7개의 로컬 파일 참조 88개가 존재하고 중복 ID가 없음을 �
 
 ## 게시 상태
 
-로컬 구현·검증 완료. GitHub 공개 저장소 생성과 Pages 게시 확인은 GitHub 재로그인 후 진행할 항목입니다. Google Form은 사용자가 직접 제출합니다.
+2026-12-09에 [별도 공개 저장소](https://github.com/PSCHEDULE/portfolio-oop)를 생성하고 `main` / 루트에서 [GitHub Pages](https://pschedule.github.io/portfolio-oop/)를 게시했습니다. [첫 배포 실행](https://github.com/PSCHEDULE/portfolio-oop/actions/runs/48247981428)은 구현 커밋 `de8d256d9f3828f65950d5b8668e367abcde8ccb`를 배포했습니다. 변경 전 태그 `assignment-1-baseline`도 공개되어 있습니다.
+
+공개 주소에서 `AWS 백엔드` + RAG + FAISS → Policy Pass 1개, 초기화 → 기존 순서 4개를 재확인했습니다. 홈 JavaScript 콘솔 오류 0개. 공개 `/tests/browser.html`에서 검증 실행을 눌러 10개 통과·0개 실패와 완료 상태를 확인했습니다. 로컬 테스트 횟수와 중복 합산하지 않습니다. Google Form은 사용자가 직접 제출합니다.

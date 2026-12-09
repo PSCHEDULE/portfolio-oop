@@ -24,7 +24,7 @@
 
 ## 기반 코드·자산과 AI 활용
 
-1차 포트폴리오의 본인 코드·프로젝트 내용·시각 자산을 이 저장소의 [`assignment-1-baseline`](https://github.com/PSCHEDULE/portfolio-oop/tree/assignment-1-baseline) 태그로 보존했습니다. 기준 커밋은 `ac36230e0660d3cf93bb471549b1f0e12b71f172`입니다. 이전 Private 저장소에 접근해야만 변경 전 내용을 확인할 수 있는 구조를 피했습니다. 공개 저장소 생성 전에는 이 링크가 아직 열리지 않을 수 있습니다.
+1차 포트폴리오의 본인 코드·프로젝트 내용·시각 자산을 이 저장소의 [`assignment-1-baseline`](https://github.com/PSCHEDULE/portfolio-oop/tree/assignment-1-baseline) 태그로 보존했습니다. 기준 커밋은 `ac36230e0660d3cf93bb471549b1f0e12b71f172`입니다. 이전 Private 저장소에 접근해야만 변경 전 내용을 확인할 수 있는 구조를 피했습니다. 기준 태그도 공개 저장소에 게시했습니다.
 
 기존 Portfolio Sans 서브셋의 원본은 [Pretendard v1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9)이며 [OFL](../assets/fonts/OFL.txt)과 [출처·변형 안내](../assets/fonts/NOTICE.txt)를 유지합니다. 사이트에 남은 과거 Policy Pass 테스트 수치는 별도 프로젝트의 기록으로, 이번 탐색 코드의 테스트 결과에 합산하지 않습니다.
 
